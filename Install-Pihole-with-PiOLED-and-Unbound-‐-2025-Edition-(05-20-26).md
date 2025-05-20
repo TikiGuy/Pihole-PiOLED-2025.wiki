@@ -210,7 +210,7 @@ Congrats, the screen works!!!  Hopefully this document has helped you avoid the 
 
 Stop the script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
 
-!!! Note: If you leave a static output on your OLED screen for too long, it could cause burn in.  We'll address this with our stats.py script later.  It will be fine like this for a few minutes but if you are worried you can start the systemstats.py script again and quickly cancel it right after the script blanks the screen.
+**!!! Note:** If you leave a static output on your OLED screen for too long, it could cause burn in.  We'll address this with our stats.py script later.  It will be fine like this for a few minutes but if you are worried you can start the systemstats.py script again and quickly cancel it right after the script blanks the screen.
 
 ## 11.)  Now we can install Pihole
 
