@@ -30,7 +30,9 @@ Assumptions:
 
 ![image](https://github.com/user-attachments/assets/882ae262-fed3-4800-a30c-66548d9b58c9)
 
-## 4.) Install Blinka (I used this as a source https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/installing-circuitpython-on-raspberry-pi)
+## 4.) Install Blinka 
+
+(I used this as a source https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/installing-circuitpython-on-raspberry-pi)
 
 `pip3 install --upgrade adafruit-python-shell`
 
