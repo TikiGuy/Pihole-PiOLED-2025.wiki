@@ -206,7 +206,9 @@ Your Display should light up after a few seconds with something like the followi
 
 Congrats, the screen works!!!  Hopefully this document has helped you avoid the frustration I faced trying to get the screen to work properly.
 
-## 10.) Stop the systemstats.py script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
+## 10.) Stop the systemstats.py 
+
+Stop the script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
 
 !!! Note: If you leave a static output on your OLED screen for too long, it could cause burn in.  We'll address this with our stats.py script later.  It will be fine like this for a few minutes but if you are worried you can start the systemstats.py script again and quickly cancel it right after the script blanks the screen.
 
