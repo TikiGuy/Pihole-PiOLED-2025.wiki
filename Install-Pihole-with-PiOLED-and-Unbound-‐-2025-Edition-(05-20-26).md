@@ -380,7 +380,9 @@ Let's create a python script similar to the systemstats.py script we created bef
 First install the fonts:
 
 `cd ~`
+
 `wget http://kottke.org/plus/type/silkscreen/download/silkscreen.zip`
+
 `unzip silkscreen.zip`
 
 Then we'll create the script
