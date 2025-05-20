@@ -598,8 +598,6 @@ Now we can set the pihole venv and stats.py script to start on boot.  We'll use 
 
 `sudo nano /etc/systemd/system/stats.service`
 
-
-
 ```
 [Unit]
 Description=Pi-hole Stats Display Script
@@ -618,6 +616,11 @@ StandardError=append:/var/log/stats_error.log
 [Install]
 WantedBy=multi-user.target
 ```
+
+Enable the stats.service
+
+`sudo systemctl enable stats.service`
+
 Now let's test the stats.service
 
 `sudo systemctl daemon-reload`
