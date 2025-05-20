@@ -1,9 +1,15 @@
 # Welcome to the Pihole-PiOLED-2025 wiki!
 
 Here are the step by step directions to setup Pihole, with unbound and the adafruit I2C Pi OLED.
+
 Assumptions: 
+
 -You've imaged your SD card with the [the lite 64 bit version of Raspberry Pi OS](https://learn.adafruit.com/pi-hole-ad-blocker-with-pi-zero-w/prepare-the-pi).
+
+-You've installed the PiOLED display on the Raspberry Pi W2
+
 -You've set a static IP (Most do this via their DHCP server(often the router or gateway).
+
 -You have internet connectivity to the pihole
 
 ## 1.) As always let's update the Raspberry Pi first.
