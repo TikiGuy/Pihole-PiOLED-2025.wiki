@@ -568,7 +568,7 @@ You should see a similar output.  There is logic in the script to minimize API r
 
 and your screen should light up! (Your display may show 0 in the fields or maybe N/A until you connect a client to pihole)
 
-![ITWORKS](https://github.com/user-attachments/assets/083efa80-1a1b-4973-bced-88093465a5ca)
+![ITWORKS](https://github.com/user-attachments/assets/3895f65b-7c64-4d15-adc2-d5f381a47362)
 
 You can press CTRL + C to stop the stats.py script, I do this when the screen is blank.
 
