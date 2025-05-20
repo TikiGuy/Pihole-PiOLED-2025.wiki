@@ -1,4 +1,4 @@
-Welcome to the Pihole-PiOLED-2025 wiki!
+# Welcome to the Pihole-PiOLED-2025 wiki!
 
 Here are the step by step directions to setup Pihole, with unbound and the adafruit I2C Pi OLED.
 Assumptions: 
@@ -6,17 +6,17 @@ Assumptions:
 -You've set a static IP (Most do this via their DHCP server(often the router or gateway).
 -You have internet connectivity to the pihole
 
-1.) As always let's update the Raspberry Pi first.
+## 1.) As always let's update the Raspberry Pi first.
 
 `sudo apt update && sudo apt upgrade -y`
 
-2.) Install Python
+## 2.) Install Python
 
 `sudo apt-get install python3-pip`
 
 `sudo apt install --upgrade python3-setuptools`
 
-3.) Create and Activate the pihole Virtual Environment (venv)
+## 3.) Create and Activate the pihole Virtual Environment (venv)
 
 `python3 -m venv pihole --system-site-packages`
 
@@ -24,7 +24,7 @@ Assumptions:
 
 ![image](https://github.com/user-attachments/assets/882ae262-fed3-4800-a30c-66548d9b58c9)
 
-4.) Install Blinka (I used this as a source https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/installing-circuitpython-on-raspberry-pi)
+## 4.) Install Blinka (I used this as a source https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/installing-circuitpython-on-raspberry-pi)
 
 `pip3 install --upgrade adafruit-python-shell`
 
@@ -34,11 +34,11 @@ Assumptions:
  
 This will require a reboot.  Get connected back to the ssh session
 
-5.) Activate the pihole venv again (we'll set this up later to activate on boot)
+## 5.) Activate the pihole venv again (we'll set this up later to activate on boot)
 
 `source pihole/bin/activate`
 
-6.) Create blinkatest.py to test blinka
+## 6.) Create blinkatest.py to test blinka
 
 First let's create the file using nano.
 
@@ -82,13 +82,13 @@ You should see the following output
 
 ![image](https://github.com/user-attachments/assets/17eeea91-d06f-420c-9457-17433657429a)
 
-7.) Install the PiOLED Library and install pil to allow custom fonts
+## 7.) Install the PiOLED Library and install pil to allow custom fonts
 
 `pip3 install adafruit-circuitpython-ssd1306`
 
 `sudo apt-get install python3-pil`
 
-8.) Create and run a test script to display info on the screen.
+## 8.) Create and run a test script to display info on the screen.
 
 `nano ~pi/systemstats.py`
 
@@ -188,7 +188,7 @@ while True:
 
 ***
 
-9.)  Let's run the script
+## 9.)  Let's run the script
 
 `python3 systemstats.py`
 
@@ -198,11 +198,11 @@ Your Display should light up after a few seconds with something like the followi
 
 Congrats, the screen works!!!  Hopefully this document has helped you avoid the frustration I faced trying to get the screen to work properly.
 
-10.) Stop the systemstats.py script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
+## 10.) Stop the systemstats.py script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
 
 !!! Note: If you leave a static output on your OLED screen for too long, it could cause burn in.  We'll address this with our stats.py script later.  It will be fine like this for a few minutes but if you are worried you can start the systemstats.py script again and quickly cancel it right after the script blanks the screen.
 
-11.)  Now we can install Pihole
+## 11.)  Now we can install Pihole
 
 `curl -sSL https://install.pi-hole.net | bash`
 
@@ -216,11 +216,15 @@ This password will be used to log into the web interfaced used to manage pihole 
 
 `sudo pihole setpassword`
 
-13.) In a few steps will be telling pihole to respond to DNS queries received on the wireless lan interface (wlan0) instead of just those from within the pihole's subnet which is the default setting.  When I attempted to do this in the web admin interface, there were now interfaces shown so I couldn't set it.  This command will make the wlan0 interface shown and able to be selected.
+## 13.) Set the interface in pihole
+
+In a few steps will be telling pihole to respond to DNS queries received on the wireless lan interface (wlan0) instead of just those from within the pihole's subnet which is the default setting.  When I attempted to do this in the web admin interface, there were now interfaces shown so I couldn't set it.  This command will make the wlan0 interface shown and able to be selected.
 
 `sudo pihole-FTL --config dns.interface 'wlan0'`
 
-14.) Let's connect to the web admin interface.  Using the browser of your choice follow this link but REPLACE YOURIP with the IP you set for your pihole.
+## 14.) Connect to the web admin interface
+
+Let's connect to the web admin interface.  Using the browser of your choice follow this link but REPLACE YOURIP with the IP you set for your pihole.
 
 [http://YOURIP/admin/login](http://YOURIP/admin/login)
 
@@ -230,7 +234,7 @@ Input the password we set in step 12
 
 At this point I'm sure you'll want to look around.  After you've had your fill let's set pihole to respond to all queries on the wlan0 interface.
 
-15.) Set Pihole to respond to all queries on wlan0
+## 15.) Set Pihole to respond to all queries on wlan0
 
 Click Settings > DNS
 
@@ -248,7 +252,9 @@ Click Save & Apply at the bottom right of the screen
 
 ![image](https://github.com/user-attachments/assets/c6a9965b-57e0-4d46-8b2e-84c4294956a3)
 
-16.) Next let's install unbound and point raspberry pi to point at it.  This isn't a required step but it's one that I think is important.  If you want to understand why, check out [Cross Talk's Youtube video](https://youtu.be/cE21YjuaB6o?t=1927) for a basic explanation.
+## 16.) Install Unbound 
+
+Next let's install unbound and point raspberry pi to point at it.  This isn't a required step but it's one that I think is important.  If you want to understand why, check out [Cross Talk's Youtube video](https://youtu.be/cE21YjuaB6o?t=1927) for a basic explanation.
 
 `sudo apt install unbound -y`
 
@@ -355,7 +361,9 @@ In the same DNS tab in the admin web interface uncheck both cloudflare boxes and
 
 ![image](https://github.com/user-attachments/assets/fe71896c-e417-4615-bed4-e08fd751dc6e)
 
-17.) Now that we have pihole installed and configured to point at unbound, let's get the display to show stats from pihole.
+## 17.) Create the stats.py script to display pihole stats
+
+Now that we have pihole installed and configured to point at unbound, let's get the display to show stats from pihole.
 
 Let's create a python script similar to the systemstats.py script we created before but this time it will pull from the pihole API to display stats from pihole.
 
@@ -558,7 +566,7 @@ while True:
 
 IMPORTANT!!!:  Arrow up to the `PIHOLE_PASSWORD = "YOURPASSWORD HERE"  # Replace with your actual password` section and replace "YOURPASSWORD HERE" with your web password we set in step 12.
 
-18.) Now let's test the script.
+## 18.) Now let's test the script.
 
 `python3 stats.py`
 
@@ -572,7 +580,9 @@ and your screen should light up! (Your display may show 0 in the fields or maybe
 
 You can press CTRL + C to stop the stats.py script, I do this when the screen is blank.
 
-19.) Now we can set the pihole venv and stats.py script to start on boot.  We'll use nano to create the the stats.service file.
+## 19.) Create stats.service to activate the venv and start stats.py on boot
+
+Now we can set the pihole venv and stats.py script to start on boot.  We'll use nano to create the the stats.service file.
 
 `sudo nano /etc/systemd/system/stats.service`
 
@@ -604,7 +614,10 @@ Now let's test the stats.service
 
 The script should run and you should see your screen turn on and off as before.
 
-20.) That should be it, one more step is to reboot and see if the script kicks off and reports stats on the screen.
+## 20.) Reboot
+
+Reboot and start toying with your pihole install by doing things like adding additional block lists.  This is well covered in many other documents including crosstalk solutions.
+
 
 `sudo reboot`
 
