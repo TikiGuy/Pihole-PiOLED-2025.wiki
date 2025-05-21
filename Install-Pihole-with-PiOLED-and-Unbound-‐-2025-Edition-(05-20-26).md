@@ -228,7 +228,7 @@ This password will be used to log into the web interfaced used to manage pihole 
 
 ## 13.) Set the interface in pihole
 
-In a few steps will be telling pihole to respond to DNS queries received on the wireless lan interface (wlan0) instead of just those from within the pihole's subnet which is the default setting.  When I attempted to do this in the web admin interface, there were now interfaces shown so I couldn't set it.  This command will make the wlan0 interface shown and able to be selected.
+In a few steps will be telling pihole to respond to DNS queries received on the wireless lan interface (wlan0) instead of just those from within the pihole's subnet which is the default setting.  When I attempted to do this in the web admin interface, there were no interfaces shown so I couldn't set it.  This command will make the wlan0 interface shown and able to be selected.
 
 `sudo pihole-FTL --config dns.interface 'wlan0'`
 
