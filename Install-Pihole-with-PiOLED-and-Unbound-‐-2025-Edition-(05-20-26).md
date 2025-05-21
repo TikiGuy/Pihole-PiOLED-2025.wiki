@@ -216,7 +216,7 @@ Stop the script by pressing Ctrl + C.  You'll see some errors but that's because
 
 `curl -sSL https://install.pi-hole.net | bash`
 
-This will take a few minutes to run.  If you want details on who to proceed you can use this install document created by [Youtuber Crosstalk Solutions](https://www.youtube.com/watch?v=cE21YjuaB6o).  The password set command in that document doesn't work, we'll use the new command below.
+This will take a few minutes to run.  If you want details on how to proceed you can use this install document created by [Youtuber Crosstalk Solutions](https://www.youtube.com/watch?v=cE21YjuaB6o).  The password set command in that document doesn't work, we'll use the new command below.
 
 https://www.crosstalksolutions.com/the-worlds-greatest-pi-hole-and-unbound-tutorial-2023/#Install_Pi-hole
 
