@@ -30,7 +30,7 @@ Assumptions:
 
 ![image](https://github.com/user-attachments/assets/882ae262-fed3-4800-a30c-66548d9b58c9)
 
-## 4.) Install Blinka 
+## 4.) Install Blinka (Required for screen)
 
 (I used this as a source https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/installing-circuitpython-on-raspberry-pi)
 
@@ -46,7 +46,7 @@ This will require a reboot.  Get connected back to the ssh session
 
 `source pihole/bin/activate`
 
-## 6.) Create blinkatest.py to test blinka
+## 6.) Create blinkatest.py to test blinka (Required for screen) 
 
 First let's create the file using nano.
 
@@ -90,13 +90,13 @@ You should see the following output
 
 ![image](https://github.com/user-attachments/assets/17eeea91-d06f-420c-9457-17433657429a)
 
-## 7.) Install the PiOLED Library and install pil to allow custom fonts
+## 7.) Install the PiOLED Library and install pil to allow custom fonts (Required for screen)
 
 `pip3 install adafruit-circuitpython-ssd1306`
 
 `sudo apt-get install python3-pil`
 
-## 8.) Create and run a test script to display info on the screen.
+## 8.) Create and run a test script to display info on the screen. (Required for screen)
 
 `nano ~pi/systemstats.py`
 
@@ -196,7 +196,7 @@ while True:
 
 ***
 
-## 9.)  Let's run the script
+## 9.)  Let's run the script (Required for screen)
 
 `python3 systemstats.py`
 
@@ -206,7 +206,7 @@ Your Display should light up after a few seconds with something like the followi
 
 Congrats, the screen works!!!  Hopefully this document has helped you avoid the frustration I faced trying to get the screen to work properly.
 
-## 10.) Stop the systemstats.py 
+## 10.) Stop the systemstats.py (Required for screen)
 
 Stop the script by pressing Ctrl + C.  You'll see some errors but that's because we killed the script with a KeybaordInterrupt.
 
@@ -371,7 +371,7 @@ In the same DNS tab in the admin web interface uncheck both cloudflare boxes and
 
 ![image](https://github.com/user-attachments/assets/fe71896c-e417-4615-bed4-e08fd751dc6e)
 
-## 17.) Create the stats.py script to display pihole stats
+## 17.) Create the stats.py script to display pihole stats (Required for screen)
 
 Now that we have pihole installed and configured to point at unbound, let's get the display to show stats from pihole.
 
@@ -592,7 +592,7 @@ and your screen should light up! (Your display may show 0 in the fields or maybe
 
 You can press CTRL + C to stop the stats.py script, I do this when the screen is blank.
 
-## 19.) Create stats.service to activate the venv and start stats.py on boot
+## 19.) Create stats.service to activate the venv and start stats.py on boot (Required for screen)
 
 Now we can set the pihole venv and stats.py script to start on boot.  We'll use nano to create the the stats.service file.
 
