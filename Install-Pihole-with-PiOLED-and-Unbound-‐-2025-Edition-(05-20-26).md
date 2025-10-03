@@ -58,25 +58,25 @@ Next let's paste (right click on mouse) the test from here in blinkatest.py and 
 
 ```
 
-_import board_
-_import digitalio_
-_import busio_
+import board
+import digitalio
+import busio
 
-_print("Hello, blinka!")_
+print("Hello, blinka!")
 
-_# Try to create a Digital input_
-_pin = digitalio.DigitalInOut(board.D4)_
-_print("Digital IO ok!")_
+# Try to create a Digital input
+pin = digitalio.DigitalInOut(board.D4)
+print("Digital IO ok!")
 
-_# Try to create an I2C device_
-_i2c = busio.I2C(board.SCL, board.SDA)_
-_print("I2C ok!")_
+# Try to create an I2C device
+i2c = busio.I2C(board.SCL, board.SDA)
+print("I2C ok!")
 
-_# Try to create an SPI device_
-_spi = busio.SPI(board.SCLK, board.MOSI, board.MISO)_
-_print("SPI ok!")_
+# Try to create an SPI device
+spi = busio.SPI(board.SCLK, board.MOSI, board.MISO)
+print("SPI ok!")
 
-_print("done!")_
+print("done!")
 
 ```
 
